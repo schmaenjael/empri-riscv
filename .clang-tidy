@@ -1,0 +1,56 @@
+Checks: >
+  clang-analyzer-*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  performance-*,
+  readability-*,
+  modernize-*,
+  portability-*,
+  cppcoreguidelines-*,
+  misc-*,
+  -modernize-use-trailing-return-type,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -readability-magic-numbers,
+  -cppcoreguidelines-pro-type-vararg,
+  -cppcoreguidelines-owning-memory,
+  -cppcoreguidelines-pro-bounds-array-to-pointer-decay,
+  -cppcoreguidelines-pro-type-union-access,
+  -cppcoreguidelines-pro-type-reinterpret-cast,
+  -hicpp-*,
+  -llvm-*,
+  -fuchsia-*,
+  -google-*,
+  -android-*,
+  -altera-*,
+  -zircon-*,
+  -objc-*,
+  -llvmlibc-*,
+  -abseil-*,
+  -clang-analyzer-alpha.*,
+  -cppcoreguidelines-avoid-non-const-global-variables,
+  -readability-identifier-length
+
+WarningsAsErrors: ''
+
+HeaderFilterRegex: '^(src|includes)/.*\.(c|h)$'
+
+AnalyzeTemporaryDtors: true
+FormatStyle: file
+
+CheckOptions:
+  - key: modernize-use-nullptr.NullMacros
+    value: 'NULL'
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.StructCase
+    value: CamelCase
+  - key: readability-identifier-naming.FunctionCase
+    value: lower_case
+  - key: readability-identifier-naming.VariableCase
+    value: lower_case
+  - key: cppcoreguidelines-avoid-magic-numbers.IgnoreEnums
+    value: true
+  - key: cppcoreguidelines-avoid-magic-numbers.IgnoreMacros
+    value: true
+  - key: readability-function-cognitive-complexity.Threshold
+    value: '40'
